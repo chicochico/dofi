@@ -16,6 +16,7 @@ in
       databricks-cli
       tfswitch
       src-cli
+      linkerd
       (pkgs.stdenv.mkDerivation {
         pname = "multi-gitter";
         version = "0.57.1";
