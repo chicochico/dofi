@@ -77,7 +77,6 @@ in
     nvim = { source = ./dotfiles/config/nvim; target = ".config/nvim/"; };
     p10k = { source = ./dotfiles/p10k.zsh; target = ".p10k.zsh"; };
     vale = { source = ./dotfiles/vale.ini; target = ".vale.ini"; };
-    amethyst = { source = ./dotfiles/amethyst.yaml; target = ".amethyst.yml"; };
     gitconfig-default = { source = ./dotfiles/config/git/config; target = ".config/git/config"; };
     k8s-zsh = { source = ./dotfiles/k8s.zsh; target = ".k8s.zsh"; };
     git-zsh = { source = ./dotfiles/git.zsh; target = ".git.zsh"; };
@@ -99,11 +98,9 @@ in
       target = ".zshrc";
     };
     browser = { source = ./bin/browse.sh; target = "bin/b"; };
-    amethyst-layout-center = { source = ./amethyst-layout-center.js; target = "Library/Application Support/Amethyst/Layouts/center.js"; };
     nix = { source = ./dotfiles/config/nix; target = ".config/nix"; };
     k9s = { source = ./dotfiles/config/k9s/config.yaml; target = "Library/Application Support/k9s/config.yaml"; };
     k9s-skins= { source = ./dotfiles/config/k9s/skins; target = "Library/Application Support/k9s/skins"; recursive = true; };
-    aerospace = { source = ./dotfiles/.aerospace.toml; target = ".aerospace.toml"; };
     work = { source = ./bin/work; target = "bin/work"; };
   };
 
