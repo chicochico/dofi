@@ -11,22 +11,22 @@ function base16()
 
     hl = vim.api.nvim_set_hl
 
-    cterm00 = 00
-    cterm01 = 18
-    cterm02 = 19
+    cterm00 = 16
+    cterm01 = 235
+    cterm02 = 238
     cterm03 = 08
-    cterm04 = 20
+    cterm04 = 247
     cterm05 = 07
-    cterm06 = 21
+    cterm06 = 255
     cterm07 = 15
     cterm08 = 01
-    cterm09 = 16
+    cterm09 = 214
     cterm0A = 03
     cterm0B = 02
     cterm0C = 06
     cterm0D = 04
     cterm0E = 05
-    cterm0F = 17
+    cterm0F = 136
 
     -- Vim editor colors
     hl(0, "Bold", { bold = true })
