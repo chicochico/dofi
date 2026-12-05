@@ -72,7 +72,6 @@ in
   home.stateVersion = "22.11";
 
   home.file = {
-    alacritty = { source = ./dotfiles/config/alacritty; target = ".config/alacritty"; };
     karabiner = { source = ./dotfiles/config/karabiner; target = ".config/karabiner"; };
     nvim = { source = ./dotfiles/config/nvim; target = ".config/nvim/"; };
     p10k = { source = ./dotfiles/p10k.zsh; target = ".p10k.zsh"; };
@@ -81,7 +80,6 @@ in
     k8s-zsh = { source = ./dotfiles/k8s.zsh; target = ".k8s.zsh"; };
     git-zsh = { source = ./dotfiles/git.zsh; target = ".git.zsh"; };
     aws-zsh = { source = ./dotfiles/aws.zsh; target = ".aws.zsh"; };
-    kitty = { source = ./dotfiles/config/kitty; target = ".config/kitty"; };
     ghostty = { source = ./dotfiles/config/ghostty; target = ".config/ghostty"; };
     rex = { source = ./dotfiles/config/rex; target = ".config/rex"; };
     neru = { source = ./dotfiles/config/neru; target = ".config/neru"; };
