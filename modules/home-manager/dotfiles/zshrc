@@ -127,6 +127,9 @@ source "$HOME/.aws.zsh"
 # activate aws completions
 complete -C "$NIX_BIN/aws_completer" aws  
 
+# user-local binaries
+export PATH="$HOME/.local/bin:$PATH"
+
 # custom executable scripts
 export PATH="$PATH:$HOME/bin"
 
