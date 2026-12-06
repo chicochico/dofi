@@ -135,3 +135,6 @@ export PATH="$PATH:$HOME/bin"
 
 # go bin path
 export PATH="$PATH:$HOME/go/bin"
+
+# nh nix flake path
+export NH_FLAKE=$HOME/dofi

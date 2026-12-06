@@ -95,12 +95,28 @@ $ /nix/store/m2y6xqi6w78mg0a7n3z8wc4vzc0z9vhg-home-manager-generation/activate
 
 
 #### Upgrading packages
-To update the flake lock run:
+Update often (e.g. weekly) to keep breakages small. Update, review the diff and switch in one step with [nh](https://github.com/nix-community/nh):
 ```
-$ nix flake update
+$ nh home switch . -c mbp14-personal --update
 ```
 
-Then run the switch command as usual.
+Or manually:
+```
+$ nix flake update                  # all inputs (or: nix flake update nixpkgs)
+$ home-manager build --flake .#mbp14-personal
+$ nix store diff-closures ~/.local/state/nix/profiles/home-manager ./result
+$ home-manager switch --flake .#mbp14-personal
+```
+
+Commit `flake.lock` after a successful switch. If something breaks, `git checkout flake.lock` restores the previous versions.
+
+`nixpkgs` and `home-manager` track a stable release (e.g. `26.05`). When a new release is out, bump both versions in `flake.nix` together. Packages that need to be newer than stable can be taken from `pkgs-unstable` (see `modules/home-manager/common.nix`).
+
+Clean up old generations occasionally:
+```
+$ home-manager expire-generations "-30 days"
+$ nix-collect-garbage -d
+```
 
 #### MacOS updates - command not found
 After some MacOS updates nix path gets removed and none of the installed packages are available. Run the command below to restore funcionality:
