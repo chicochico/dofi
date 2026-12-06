@@ -81,11 +81,6 @@ in
 
   home.file = {
     # live link to the repo file, so pi can save its own settings
-    pi-settings = {
-      source = config.lib.file.mkOutOfStoreSymlink
-        "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/settings.json";
-      target = ".pi/agent/settings.json";
-    };
     pi-keybindings = {
       source = config.lib.file.mkOutOfStoreSymlink
         "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/keybindings.json";
