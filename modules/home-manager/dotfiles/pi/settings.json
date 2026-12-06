@@ -4,12 +4,15 @@
   "defaultModel": "claude-opus-5-5",
   "showHardwareCursor": true,
   "quietStartup": true,
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "terminal": {
     "showTerminalProgress": true
   },
   "markdown": {
     "mermaid": "streaming"
   },
-  "tuiMode": "regular"
+  "tuiMode": "regular",
+  "warnings": {
+    "anthropicExtraUsage": false
+  }
 }

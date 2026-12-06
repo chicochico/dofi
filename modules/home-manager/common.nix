@@ -86,6 +86,16 @@ in
         "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/settings.json";
       target = ".pi/agent/settings.json";
     };
+    pi-keybindings = {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/keybindings.json";
+      target = ".pi/agent/keybindings.json";
+    };
+    pi-extensions = {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/extensions";
+      target = ".pi/agent/extensions";
+    };
     karabiner = { source = ./dotfiles/config/karabiner; target = ".config/karabiner"; };
     nvim = { source = ./dotfiles/config/nvim; target = ".config/nvim/"; };
     p10k = { source = ./dotfiles/p10k.zsh; target = ".p10k.zsh"; };
