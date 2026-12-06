@@ -20,6 +20,10 @@
       url = "github:tinted-theming/tinted-shell/main";
       flake = false;
     };
+
+    # pi coding agent, built from upstream's stable branch (newer than nixpkgs).
+    # No nixpkgs.follows on purpose: use the nixpkgs pi is tested with.
+    pi.url = "github:earendil-works/pi/stable";
   };
 
   outputs = inputs@{ nixpkgs, home-manager, ... }:

@@ -48,6 +48,7 @@ in
       nh # nix helper: update + diff + switch
       openssl
       parallel
+      inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default # pi coding agent
       python313
       python313Packages.ipython
       qrencode
