@@ -80,6 +80,12 @@ in
   home.stateVersion = "22.11";
 
   home.file = {
+    # live link to the repo file, so pi can save its own settings
+    pi-settings = {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/settings.json";
+      target = ".pi/agent/settings.json";
+    };
     karabiner = { source = ./dotfiles/config/karabiner; target = ".config/karabiner"; };
     nvim = { source = ./dotfiles/config/nvim; target = ".config/nvim/"; };
     p10k = { source = ./dotfiles/p10k.zsh; target = ".p10k.zsh"; };

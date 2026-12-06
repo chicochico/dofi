@@ -1,0 +1,15 @@
+{
+  "lastChangelogVersion": "1.8.0",
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-opus-5-5",
+  "showHardwareCursor": true,
+  "quietStartup": true,
+  "hideThinkingBlock": false,
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "markdown": {
+    "mermaid": "streaming"
+  },
+  "tuiMode": "regular"
+}
