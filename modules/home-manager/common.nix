@@ -1,7 +1,13 @@
 { config, pkgs, inputs, ... }:
 
 let
-  notational-fzf-vim = pkgs.vimUtils.buildVimPlugin {
+  # packages that need to be newer than the stable channel
+  pkgs-unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+
+  notational-fzf-vim = pkgs-unstable.vimUtils.buildVimPlugin {
     name = "notational-fzf-vim";
     src = pkgs.fetchFromGitHub {
       owner = "Alok";
@@ -39,10 +45,12 @@ in
       kustomize
       mermaid-cli
       minikube
+      nh # nix helper: update + diff + switch
       openssl
       parallel
-      python311
-      python311Packages.ipython
+      inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default # pi coding agent
+      python313
+      python313Packages.ipython
       qrencode
       ripgrep
       silver-searcher
@@ -72,7 +80,17 @@ in
   home.stateVersion = "22.11";
 
   home.file = {
-    alacritty = { source = ./dotfiles/config/alacritty; target = ".config/alacritty"; };
+    # live link to the repo file, so pi can save its own settings
+    pi-keybindings = {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/keybindings.json";
+      target = ".pi/agent/keybindings.json";
+    };
+    pi-extensions = {
+      source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/dofi/modules/home-manager/dotfiles/pi/extensions";
+      target = ".pi/agent/extensions";
+    };
     karabiner = { source = ./dotfiles/config/karabiner; target = ".config/karabiner"; };
     nvim = { source = ./dotfiles/config/nvim; target = ".config/nvim/"; };
     p10k = { source = ./dotfiles/p10k.zsh; target = ".p10k.zsh"; };
@@ -81,8 +99,8 @@ in
     k8s-zsh = { source = ./dotfiles/k8s.zsh; target = ".k8s.zsh"; };
     git-zsh = { source = ./dotfiles/git.zsh; target = ".git.zsh"; };
     aws-zsh = { source = ./dotfiles/aws.zsh; target = ".aws.zsh"; };
-    kitty = { source = ./dotfiles/config/kitty; target = ".config/kitty"; };
     ghostty = { source = ./dotfiles/config/ghostty; target = ".config/ghostty"; };
+    rex = { source = ./dotfiles/config/rex; target = ".config/rex"; };
     neru = { source = ./dotfiles/config/neru; target = ".config/neru"; };
     zshrc = {
       text = builtins.concatStringsSep "\n" ([
@@ -90,9 +108,6 @@ in
         ''
           # add direnv hook
           eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
-
-          # load base16 (tinted-shell)
-          source "${inputs.tinted-shell}/profile_helper.sh"
         ''
       ]);
       target = ".zshrc";
@@ -132,10 +147,14 @@ in
 
   programs.neovim = {
     enable = true;
-    plugins = with pkgs.vimPlugins; [
+    # newer neovim than stable
+    package = pkgs-unstable.neovim-unwrapped;
+    # providers are disabled in init.lua (vim.g.loaded_*_provider = 0)
+    withRuby = false;
+    withPython3 = false;
+    # plugins from unstable too, to match neovim (shared luajit)
+    plugins = with pkgs-unstable.vimPlugins; [
       cmp-nvim-lsp
-      CopilotChat-nvim
-      copilot-vim
       fidget-nvim
       fugitive-gitlab-vim
       fzf-vim
@@ -186,8 +205,8 @@ in
       # terraform
       terraform-ls
       # python
-      python311Packages.pyflakes
-      python311Packages.python-lsp-server
+      python313Packages.pyflakes
+      python313Packages.python-lsp-server
       isort
       black
       # nix
@@ -195,7 +214,7 @@ in
       # lua
       stylua
       # yaml
-      nodePackages.yaml-language-server
+      yaml-language-server
       # github actions
       actionlint
       # sql
