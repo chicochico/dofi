@@ -305,30 +305,6 @@ vim.keymap.set("n", "L", "<C-w>1<", { noremap = true }) -- lower
 -- Plugin settings
 -- ---------------
 
--- Copilot
-vim.g.copilot_assume_mapped = true
-vim.g.copilot_filetypes = {
-    ["*"] = false,
-}
-
--- CopilotChat
-require("CopilotChat").setup({
-    mappings = {
-        reset = {
-            normal = "cl",
-        },
-        accept_diff = {
-            normal = "cy", -- Changed from Ctrl+y to cy
-        },
-    },
-    window = {
-        layout = "vertical",
-    },
-    show_help = false,
-})
-vim.keymap.set("n", "<leader>co", ":CopilotChat<CR>", { noremap = true, silent = true })
-vim.keymap.set("v", "<leader>co", ":CopilotChat<CR>", { noremap = true, silent = true })
-
 -- Gitsigns
 -- See `:help gitsigns.txt`
 require("gitsigns").setup({
@@ -426,10 +402,22 @@ vim.keymap.set("n", "<leader>p", "<Plug>MarkdownPreviewToggle", { noremap = true
 
 -- Treesitter
 -- See `:help nvim-treesitter`
-require("nvim-treesitter.configs").setup({
-    -- install new syntaxes with home.nix
-    highlight = { enable = true, disable = { "sql", "vimdoc" } },
-    indent = { enable = true, disable = { "python" } },
+-- install new syntaxes with home.nix
+local ts_highlight_disable = { sql = true, vimdoc = true }
+local ts_indent_disable = { python = true }
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match)
+        if not lang or not vim.treesitter.language.add(lang) then
+            return -- no parser installed for this filetype
+        end
+        if not ts_highlight_disable[lang] then
+            vim.treesitter.start(args.buf, lang)
+        end
+        if not ts_indent_disable[lang] then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+    end,
 })
 
 -- Gitsigns
@@ -466,27 +454,25 @@ vim.diagnostic.config({
     virtual_text = true,
 })
 
-local lspconfig = require("lspconfig")
+-- Server definitions come from nvim-lspconfig, see `:help lspconfig-all`
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
-lspconfig.terraformls.setup({ capabilities = capabilities })
-lspconfig.gopls.setup({ capabilities = capabilities })
-lspconfig.bashls.setup({ capabilities = capabilities })
-lspconfig.yamlls.setup({
-    capabilities = capabilities,
+vim.lsp.config("*", { capabilities = capabilities })
+vim.lsp.config("yamlls", {
     settings = { yaml = { validate = { enable = false } } },
 })
+vim.lsp.enable({ "terraformls", "gopls", "bashls", "yamlls" })
 
 -- LSP toggle
 local lsp_enabled = true
 vim.keymap.set("n", "<leader>l", function()
     if lsp_enabled then
-        vim.cmd("LspStop")
+        vim.cmd("lsp disable")
         lsp_enabled = false
         print("LSP disabled")
     else
-        vim.cmd("LspStart")
+        vim.cmd("lsp enable")
         lsp_enabled = true
         print("LSP enabled")
     end
@@ -573,8 +559,8 @@ cmp.setup({
 -- Global mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions
 vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float)
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
+vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end)
+vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end)
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist)
 
 -- Use LspAttach autocommand to only map the following keys

@@ -3,10 +3,16 @@
 {
   description = "This is: The Config.";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # Stable channel: fewer breaking changes between updates.
+    # When a new release is out (e.g. 26.11), bump both versions together.
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+
+    # Use for individual packages that need to be newer than stable,
+    # see pkgs-unstable in modules/home-manager/common.nix
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/master";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -42,16 +48,6 @@
           inherit pkgs;
           modules = [
             ./modules/home-manager/mbp14-work.nix
-          ];
-          extraSpecialArgs = {
-            inherit inputs;
-          };
-        };
-
-        mbp13 = home-manager.lib.homeManagerConfiguration {
-          inherit pkgs;
-          modules = [
-            ./modules/home-manager/mbp13.nix
           ];
           extraSpecialArgs = {
             inherit inputs;

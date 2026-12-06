@@ -1,7 +1,13 @@
 { config, pkgs, inputs, ... }:
 
 let
-  notational-fzf-vim = pkgs.vimUtils.buildVimPlugin {
+  # packages that need to be newer than the stable channel
+  pkgs-unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+
+  notational-fzf-vim = pkgs-unstable.vimUtils.buildVimPlugin {
     name = "notational-fzf-vim";
     src = pkgs.fetchFromGitHub {
       owner = "Alok";
@@ -39,10 +45,11 @@ in
       kustomize
       mermaid-cli
       minikube
+      nh # nix helper: update + diff + switch
       openssl
       parallel
-      python311
-      python311Packages.ipython
+      python313
+      python313Packages.ipython
       qrencode
       ripgrep
       silver-searcher
@@ -128,10 +135,14 @@ in
 
   programs.neovim = {
     enable = true;
-    plugins = with pkgs.vimPlugins; [
+    # newer neovim than stable
+    package = pkgs-unstable.neovim-unwrapped;
+    # providers are disabled in init.lua (vim.g.loaded_*_provider = 0)
+    withRuby = false;
+    withPython3 = false;
+    # plugins from unstable too, to match neovim (shared luajit)
+    plugins = with pkgs-unstable.vimPlugins; [
       cmp-nvim-lsp
-      CopilotChat-nvim
-      copilot-vim
       fidget-nvim
       fugitive-gitlab-vim
       fzf-vim
@@ -182,8 +193,8 @@ in
       # terraform
       terraform-ls
       # python
-      python311Packages.pyflakes
-      python311Packages.python-lsp-server
+      python313Packages.pyflakes
+      python313Packages.python-lsp-server
       isort
       black
       # nix
@@ -191,7 +202,7 @@ in
       # lua
       stylua
       # yaml
-      nodePackages.yaml-language-server
+      yaml-language-server
       # github actions
       actionlint
       # sql
