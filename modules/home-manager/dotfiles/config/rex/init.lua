@@ -6,6 +6,7 @@ rex.bind("ctrl+s>l", "pane.focus", { direction = "right" })
 rex.bind("ctrl+s>z", "pane.zoom")
 rex.bind("ctrl+s>shift+4", "session.rename")
 rex.bind("ctrl+s>,", "client.tab.rename")
+rex.bind("ctrl+s>[", "pane.copy_mode.enter")
 
 -- tmux repeatable resizing
 rex.mode("repeat", { exclusive = true })
