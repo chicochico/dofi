@@ -27,7 +27,7 @@ Center = "@~$.";
 "Move to LS27D80xU" = "@~$n";
 "Move to S27B80P" = "@~$n";
 "Right & Left" = "@~$l";
-Zoom = "@~$k";
+Fill = "@~$k";
 }'
 
 echo "Some settings take effect after restart"
